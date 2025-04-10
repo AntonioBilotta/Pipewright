@@ -13,4 +13,8 @@
     <Folder Include="Pipelines\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="AntonioBilotta.Pipeline.Abstractions" Version="1.0.0" />
+  </ItemGroup>
+
 </Project>
