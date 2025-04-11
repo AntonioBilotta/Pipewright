@@ -1,0 +1,41 @@
+name: Publish Dataflow
+
+on:
+  push:
+    tags:
+      - 'v*' # Attiva il workflow solo su tag che iniziano con "v", es. v1.0.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v3
+      with:
+        fetch-depth: 0 # Importante per leggere i tag correttamente
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: '8' 
+
+    - name: Extract version from tag
+      id: get_version
+      run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
+
+    - name: Restore dependencies
+      run: dotnet restore AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj
+
+    - name: Build project
+      run: dotnet build AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug
+
+    - name: Pack project
+      run: dotnet pack AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug --output ./nupkgs \
+        -p:PackageId="AntonioBilotta.Pipeline.DataFlow" \
+        -p:Version=${{ steps.get_version.outputs.VERSION }} \
+        -p:Authors="Antonio Bilotta" \
+        -p:RepositoryUrl="https://github.com/AntonioBilotta/AntonioBilotta.Pipeline"
+
+    - name: Publish to NuGet
+      run: dotnet nuget push ./nupkgs/*.nupkg --source "github" --api-key ${{secrets.GITHUB_TOKEN}}
