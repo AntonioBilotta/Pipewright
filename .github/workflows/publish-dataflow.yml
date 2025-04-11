@@ -19,16 +19,16 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v2
       with:
-        dotnet-version: '6.0.x' # Cambia se usi un'altra versione
+        dotnet-version: '8' 
 
     - name: Restore dependencies
       run: dotnet restore src/Dataflow/Dataflow.csproj
 
     - name: Build project
-      run: dotnet build src/Dataflow/Dataflow.csproj --configuration Release
+      run: dotnet build src/Dataflow/Dataflow.csproj --configuration Debug
 
     - name: Pack project
-      run: dotnet pack src/Dataflow/Dataflow.csproj --configuration Release --output ./nupkgs
+      run: dotnet pack src/Dataflow/Dataflow.csproj --configuration Debug --output ./nupkgs
 
     - name: Publish to NuGet
       run: dotnet nuget push ./nupkgs/*.nupkg --source "github" --api-key ${{secrets.GITHUB_TOKEN}}
