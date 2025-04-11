@@ -1,1 +1,34 @@
+name: Publish Abstractions
 
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/Abstractions/**'
+      - '.github/workflows/publish-abstractions.yml'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v2
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v2
+      with:
+        dotnet-version: '8' # Cambia se usi un'altra versione
+
+    - name: Restore dependencies
+      run: dotnet restore src/Abstractions/Abstractions.csproj
+
+    - name: Build project
+      run: dotnet build src/Abstractions/Abstractions.csproj --configuration Debug
+
+    - name: Pack project
+      run: dotnet pack src/Abstractions/Abstractions.csproj --configuration Debug --output ./nupkgs
+
+    - name: Publish to NuGet
+      run: dotnet nuget push ./nupkgs/*.nupkg --source "github" --api-key ${{secrets.GITHUB_TOKEN}}
