@@ -12,7 +12,7 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
     /// <typeparam name="TOut">The type of output data from the pipeline.</typeparam>
     public class DataFlowPipelineBuilder<TIn, TOut> : IPipelineBuilder<TIn, TOut>
     {
-        private List<IDataflowBlock> _transformBlocks = new List<IDataflowBlock>();
+        private List<IDataflowBlock> _transformBlocks = [];
         private bool _closed = false;
         private bool _branched = false;
         private IDataflowBlock _lastStep;
@@ -25,7 +25,7 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
         /// <returns>The current pipeline builder instance.</returns>
         public IPipelineBuilder<TIn, TOut> Reset()
         {
-            _transformBlocks = new List<IDataflowBlock>();
+            _transformBlocks = [];
             _closed = false;
             _branched = false;
             _lastStep = null;
