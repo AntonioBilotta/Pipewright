@@ -25,13 +25,13 @@ jobs:
       run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
 
     - name: Restore dependencies
-      run: dotnet restore src/Dataflow/Dataflow.csproj
+      run: dotnet restore AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj
 
     - name: Build project
-      run: dotnet build src/Dataflow/Dataflow.csproj --configuration Debug
+      run: dotnet build AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug
 
     - name: Pack project
-      run: dotnet pack src/Dataflow/Dataflow.csproj --configuration Debug --output ./nupkgs \
+      run: dotnet pack AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug --output ./nupkgs \
         -p:PackageId="AntonioBilotta.Pipeline.DataFlow" \
         -p:Version=${{ steps.get_version.outputs.VERSION }} \
         -p:Authors="Antonio Bilotta" \
