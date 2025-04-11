@@ -1,5 +1,6 @@
 ﻿namespace AntonioBilotta.Pipeline.Abstractions.Interfaces
 {
+
     /// <summary>
     /// Defines an interface for configuring a pipeline builder that processes an input of type <typeparamref name="TIn"/>
     /// and produces an output of type <typeparamref name="TOut"/>.
