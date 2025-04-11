@@ -1,6 +1,5 @@
 ﻿namespace AntonioBilotta.Pipeline.Abstractions.Interfaces
 {
-
     /// <summary>
     /// Defines an interface for a logic wrapper that processes a step in a pipeline.
     /// </summary>
