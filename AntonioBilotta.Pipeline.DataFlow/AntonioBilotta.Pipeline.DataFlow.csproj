@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Antonio Bilotta</Authors>
     <PackageId>AntonioBilotta.Pipeline.DataFlow</PackageId>
     <RepositoryUrl>https://github.com/AntonioBilotta/AntonioBilotta.Pipeline</RepositoryUrl>
