@@ -25,13 +25,13 @@ jobs:
       run: echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_OUTPUT
 
     - name: Restore dependencies
-      run: dotnet restore src/Abstractions/Abstractions.csproj
+      run: dotnet restore AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj
 
     - name: Build project
-      run: dotnet build src/Abstractions/Abstractions.csproj --configuration Debug
+      run: dotnet build AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Debug
 
     - name: Pack project
-      run: dotnet pack src/Abstractions/Abstractions.csproj --configuration Debug --output ./nupkgs \
+      run: dotnet pack AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Debug --output ./nupkgs \
         -p:PackageId="AntonioBilotta.Pipeline.Abstractions" \
         -p:Version=${{ steps.get_version.outputs.VERSION }} \
         -p:Authors="Antonio Bilotta" \
