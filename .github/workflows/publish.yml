@@ -3,7 +3,7 @@ name: Publish NuGet Package
 on:
   push:
     branches:
-      - main  # Questo può essere un altro branch, come 'master' o 'release'
+      - master  # Questo può essere un altro branch, come 'master' o 'release'
 
 jobs:
   build:
