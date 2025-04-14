@@ -42,4 +42,4 @@ jobs:
       run: dotnet pack AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug --output ./nupkgs -p:PackageId="AntonioBilotta.Pipeline.DataFlow" -p:Version=${{ steps.get_version.outputs.VERSION }} -p:Authors="Antonio Bilotta" -p:RepositoryUrl="https://github.com/AntonioBilotta/AntonioBilotta.Pipeline"
 
     - name: Publish to NuGet
-      run: dotnet nuget push ./nupkgs/*.nupkg --source "https://nuget.pkg.github.com/AntonioBilotta/index.json" --api-key ${{secrets.GITHUB_TOKEN}}
+      run: dotnet nuget push ./nupkgs/*.nupkg --source "GitHub" --api-key ${{secrets.GITHUB_TOKEN}}
