@@ -3,7 +3,7 @@ name: Publish Dataflow
 on:
   push:
     tags:
-      - 'dataflow-v*' # Attiva il workflow solo su tag che iniziano con "v", es. v1.0.0
+      - 'dataflow-v*'
 
 jobs:
   publish:
@@ -17,7 +17,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v3
       with:
-        fetch-depth: 0 # Importante per leggere i tag correttamente
+        fetch-depth: 0
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v3
