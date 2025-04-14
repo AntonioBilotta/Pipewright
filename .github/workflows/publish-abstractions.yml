@@ -3,7 +3,7 @@ name: Publish Abstractions
 on:
   push:
     tags:
-      - 'abstractions-v*'  # Esegue solo su tag che iniziano con 'v' 
+      - 'abstractions-v*'
 
 jobs:
   publish:
