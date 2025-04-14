@@ -2,6 +2,8 @@ name: Publish Abstractions
 
 on:
   push:
+    paths:
+      - 'AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.Abstractions/**'
     tags:
       - 'v*'  # Esegue solo su tag che iniziano con 'v' 
 
