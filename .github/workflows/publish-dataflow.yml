@@ -2,10 +2,8 @@ name: Publish Dataflow
 
 on:
   push:
-    paths:
-      - 'AntonioBilotta.Pipeline/AntonioBilotta.Pipeline.DataFlow/**'
     tags:
-      - 'v*' # Attiva il workflow solo su tag che iniziano con "v", es. v1.0.0
+      - 'dataflow-v*' # Attiva il workflow solo su tag che iniziano con "v", es. v1.0.0
 
 jobs:
   publish:
