@@ -31,7 +31,7 @@ jobs:
       run: dotnet build AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Debug
 
     - name: Pack project
-      run: dotnet pack AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Debug --output ./nupkgs \
+      run: dotnet pack AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Debug --output ./nupkgs 
         -p:PackageId="AntonioBilotta.Pipeline.Abstractions" \
         -p:Version=${{ steps.get_version.outputs.VERSION }} \
         -p:Authors="Antonio Bilotta" \
