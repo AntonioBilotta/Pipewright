@@ -15,14 +15,14 @@ jobs:
 
     steps:
     - name: Checkout
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
     - name: Setup .NET
-      uses: actions/setup-dotnet@v3
+      uses: actions/setup-dotnet@v6
       with:
-        dotnet-version: '8' 
+        dotnet-version: '8.0.x'
 
     - name: Extract version from tag
       id: get_version
@@ -32,10 +32,10 @@ jobs:
       run: dotnet restore AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj
 
     - name: Build project
-      run: dotnet build AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug
+      run: dotnet build AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Release
 
     - name: Pack project
-      run: dotnet pack AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug --output ./nupkgs -p:DataFlowVersion=${{ steps.get_version.outputs.VERSION }}
+      run: dotnet pack AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Release --output ./nupkgs -p:DataFlowVersion=${{ steps.get_version.outputs.VERSION }}
 
     - name: Publish to GitHub Packages
       run: dotnet nuget push ./nupkgs/*.nupkg --source "https://nuget.pkg.github.com/AntonioBilotta/index.json" --api-key ${{ secrets.GH_NUGET_PAT }}
