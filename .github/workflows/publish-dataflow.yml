@@ -24,10 +24,6 @@ jobs:
       with:
         dotnet-version: '8' 
 
-    - name: Add GitHub Packages as NuGet source
-      run: |
-        dotnet nuget add source "https://nuget.pkg.github.com/AntonioBilotta/index.json" --name "github" --username ${{ github.actor }} --password ${{ secrets.GH_NUGET_PAT }} --store-password-in-clear-text
-
     - name: Extract version from tag
       id: get_version
       run: echo "VERSION=${GITHUB_REF#refs/tags/dataflow-v}" >> $GITHUB_OUTPUT
@@ -39,7 +35,7 @@ jobs:
       run: dotnet build AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug
 
     - name: Pack project
-      run: dotnet pack AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug --output ./nupkgs -p:PackageId="AntonioBilotta.Pipeline.DataFlow" -p:Version=${{ steps.get_version.outputs.VERSION }} -p:Authors="Antonio Bilotta" -p:RepositoryUrl="https://github.com/AntonioBilotta/AntonioBilotta.Pipeline"
+      run: dotnet pack AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Debug --output ./nupkgs -p:DataFlowVersion=${{ steps.get_version.outputs.VERSION }}
 
     - name: Publish to GitHub Packages
       run: dotnet nuget push ./nupkgs/*.nupkg --source "https://nuget.pkg.github.com/AntonioBilotta/index.json" --api-key ${{ secrets.GH_NUGET_PAT }}

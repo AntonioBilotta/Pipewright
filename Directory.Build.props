@@ -1,0 +1,11 @@
+<Project>
+
+  <!-- Package metadata shared by every project in the repository. -->
+  <PropertyGroup>
+    <Authors>Antonio Bilotta</Authors>
+    <RepositoryUrl>https://github.com/AntonioBilotta/AntonioBilotta.Pipeline</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/AntonioBilotta/AntonioBilotta.Pipeline</PackageProjectUrl>
+  </PropertyGroup>
+
+</Project>
