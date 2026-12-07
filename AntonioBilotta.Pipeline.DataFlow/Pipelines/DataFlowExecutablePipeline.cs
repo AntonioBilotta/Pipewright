@@ -11,7 +11,7 @@ namespace AntonioBilotta.Pipeline.DataFlow.Pipelines
     /// <typeparam name="TOut">The type of output data from the pipeline.</typeparam>
     public class DataFlowExecutablePipeline<TIn, TOut> : IExecutablePipeline<TIn, TOut>
     {
-        public readonly IDataflowBlock _firstBlock;
+        private readonly IDataflowBlock _firstBlock;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DataFlowExecutablePipeline{TIn, TOut}"/> class.
@@ -39,9 +39,36 @@ namespace AntonioBilotta.Pipeline.DataFlow.Pipelines
         public Task<TOut> Execute(TIn input)
         {
             var firstStep = (ITargetBlock<TaskCompletionPipelineStepInput<TIn, TOut>>)_firstBlock;
-            var tcs = new TaskCompletionSource<TOut>();
-            firstStep.SendAsync(new TaskCompletionPipelineStepInput<TIn, TOut>(input, tcs));
+            // Continuations of the caller must not run on the pipeline's threads.
+            var tcs = new TaskCompletionSource<TOut>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var sendTask = firstStep.SendAsync(new TaskCompletionPipelineStepInput<TIn, TOut>(input, tcs));
+
+            if (sendTask.IsCompletedSuccessfully)
+            {
+                if (!sendTask.Result)
+                    tcs.TrySetException(CreateRejectedInputException());
+            }
+            else
+            {
+                sendTask.ContinueWith(
+                    t =>
+                    {
+                        if (t.IsFaulted)
+                            tcs.TrySetException(t.Exception!.InnerExceptions);
+                        else if (t.IsCanceled || !t.Result)
+                            tcs.TrySetException(CreateRejectedInputException());
+                    },
+                    CancellationToken.None,
+                    TaskContinuationOptions.ExecuteSynchronously,
+                    TaskScheduler.Default);
+            }
+
             return tcs.Task;
+        }
+
+        private static InvalidOperationException CreateRejectedInputException()
+        {
+            return new InvalidOperationException("The pipeline rejected the input: its first step no longer accepts messages.");
         }
     }
 }

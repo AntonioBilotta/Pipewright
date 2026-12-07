@@ -1,5 +1,6 @@
 using AntonioBilotta.Pipeline.Abstractions.Interfaces;
 using AntonioBilotta.Pipeline.DataFlow.Builders;
+using AntonioBilotta.Pipeline.DataFlow.Pipelines;
 
 namespace AntonioBilotta.Pipeline.DataFlow.Tests.Builders
 {
@@ -193,6 +194,26 @@ namespace AntonioBilotta.Pipeline.DataFlow.Tests.Builders
             builder.CreatePipeline();
 
             Assert.Throws<InvalidOperationException>(() => builder.CreatePipeline());
+        }
+
+        [Fact]
+        public void CreatePipeline_WithoutSteps_ThrowsWithClearMessage()
+        {
+            var builder = new DataFlowPipelineBuilder<int, int>();
+
+            var ex = Assert.Throws<InvalidOperationException>(() => builder.CreatePipeline());
+            Assert.Contains("without steps", ex.Message);
+        }
+
+        [Fact]
+        public async Task Execute_FirstStepNoLongerAcceptsInput_FaultsTask()
+        {
+            var pipeline = (DataFlowExecutablePipeline<int, int>)new DataFlowPipelineBuilder<int, int>()
+                .AddStep<int, int>(x => x)
+                .CreatePipeline();
+            pipeline.GetFirstStep().Complete();
+
+            await Assert.ThrowsAsync<InvalidOperationException>(() => pipeline.Execute(1).WithTimeout());
         }
 
         [Fact]

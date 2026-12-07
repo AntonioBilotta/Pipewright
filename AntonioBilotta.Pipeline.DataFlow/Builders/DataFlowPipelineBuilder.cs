@@ -86,7 +86,7 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
                 }
                 catch (Exception ex)
                 {
-                    tc.TaskCompletionSource.SetException(ex);
+                    tc.TaskCompletionSource.TrySetException(ex);
                     return new TaskCompletionPipelineStepInput<TStepOut, TOut>(default, tc.TaskCompletionSource);
                 }
             },
@@ -214,17 +214,19 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
         /// Creates the executable pipeline from the steps that have been added to the builder.
         /// </summary>
         /// <returns>An executable pipeline that can be executed with input data.</returns>
-        /// <exception cref="InvalidOperationException">Thrown if the pipeline has already been closed or branched.</exception>
+        /// <exception cref="InvalidOperationException">Thrown if the pipeline has already been closed or has no steps.</exception>
         public IExecutablePipeline<TIn, TOut> CreatePipeline()
         {
             ThrowIfClosed();
+
+            if (_transformBlocks.Count == 0)
+                throw new InvalidOperationException("Cannot create a pipeline without steps: add at least one step before calling CreatePipeline.");
 
             if (!_branched)
             {
                 var setResultStep = new ActionBlock<TaskCompletionPipelineStepInput<TOut, TOut>>(tc =>
                 {
-                    if(!tc.TaskCompletionSource.Task.IsFaulted)
-                        tc.TaskCompletionSource.SetResult(tc.Input);
+                    tc.TaskCompletionSource.TrySetResult(tc.Input);
                 });
 
                 var lastStep = _transformBlocks.Last();
