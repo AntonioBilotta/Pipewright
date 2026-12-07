@@ -361,3 +361,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local NuGet configuration (may contain credentials)
+NuGet.config
+nuget.config
+
+# macOS
+.DS_Store
+
+# JetBrains Rider
+.idea/
