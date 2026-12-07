@@ -136,7 +136,7 @@ namespace AntonioBilotta.Pipeline.DataFlow.Tests.Builders
             Assert.Equal(20, await pipeline.Execute(2).WithTimeout());
         }
 
-        [Fact(Skip = "Known bug: inputs that do not match the AddBranch filter have no target and block the pipeline.")]
+        [Fact]
         public async Task Execute_AddBranch_NonMatchingInput_FaultsTaskWithoutBlockingOthers()
         {
             var pipeline = new DataFlowPipelineBuilder<int, int>()
@@ -151,19 +151,20 @@ namespace AntonioBilotta.Pipeline.DataFlow.Tests.Builders
             Assert.Equal(20, await even.WithTimeout());
         }
 
-        [Fact(Skip = "Known bug: failed inputs that do not match the AddBranch filter have no target and block the pipeline.")]
+        [Fact]
         public async Task Execute_AddBranch_FailedNonMatchingInput_FaultsTaskWithoutBlockingOthers()
         {
             var pipeline = new DataFlowPipelineBuilder<int, int>()
-                .AddStep<int, int>(x => x == 1 ? throw new ArgumentException("boom") : x)
-                .AddBranch<int>(x => x % 2 == 0, b => b.AddStep<int, int>(x => x * 10))
+                .AddStep<int, int>(x => x == 2 ? throw new ArgumentException("boom") : x)
+                .AddBranch<int>(x => x % 2 == 1, b => b.AddStep<int, int>(x => x * 10))
                 .CreatePipeline();
 
-            var failed = pipeline.Execute(1);
-            var even = pipeline.Execute(2);
+            // A failed item carries default(int) = 0, which does not match the "odd" filter.
+            var failed = pipeline.Execute(2);
+            var odd = pipeline.Execute(3);
 
             await Assert.ThrowsAsync<ArgumentException>(() => failed.WithTimeout());
-            Assert.Equal(20, await even.WithTimeout());
+            Assert.Equal(30, await odd.WithTimeout());
         }
 
         [Fact]

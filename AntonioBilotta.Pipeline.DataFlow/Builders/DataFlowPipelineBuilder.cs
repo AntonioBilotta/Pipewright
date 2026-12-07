@@ -135,6 +135,7 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
         /// <param name="filter">A predicate that determines the branching condition.</param>
         /// <param name="configure">A function that configures the pipeline builder for the branch.</param>
         /// <returns>The current pipeline builder instance.</returns>
+        /// <remarks>Inputs that do not satisfy <paramref name="filter"/> complete their task with an <see cref="InvalidOperationException"/>.</remarks>
         /// <exception cref="InvalidOperationException">Thrown if the pipeline has already been branched or closed.</exception>
         public IPipelineBuilder<TIn, TOut> AddBranch<TStepIn>(Predicate<TStepIn> filter, Action<IPipelineBuilder<TStepIn, TOut>> configure)
         {
@@ -148,15 +149,19 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
 
             var sourceBlock = (ISourceBlock<TaskCompletionPipelineStepInput<TStepIn, TOut>>)_lastStep;
 
-            sourceBlock.LinkTo(branch.GetFirstStep(), new DataflowLinkOptions(), (tc) =>
-            {
-                return !tc.TaskCompletionSource.Task.IsFaulted && filter(tc.Input);
-            });
-
+            // Links are evaluated in order: every item must find a target, otherwise it stays at the head
+            // of the source block's output buffer and blocks all the following items.
             sourceBlock.LinkTo(DataflowBlock.NullTarget<TaskCompletionPipelineStepInput<TStepIn, TOut>>(), new DataflowLinkOptions(), (tc) =>
             {
-                return tc.TaskCompletionSource.Task.IsFaulted && filter(tc.Input);
+                return tc.TaskCompletionSource.Task.IsFaulted;
             });
+
+            sourceBlock.LinkTo(branch.GetFirstStep(), new DataflowLinkOptions(), (tc) =>
+            {
+                return filter(tc.Input);
+            });
+
+            sourceBlock.LinkTo(CreateNoMatchingBranchTarget<TStepIn>());
 
             _branched = true;
 
@@ -187,20 +192,18 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
 
             var sourceBlock = (ISourceBlock<TaskCompletionPipelineStepInput<TStepIn, TOut>>)_lastStep;
 
-            sourceBlock.LinkTo(branchTrue.GetFirstStep(), new DataflowLinkOptions(), (tc) =>
-            {
-                return !tc.TaskCompletionSource.Task.IsFaulted && filter(tc.Input);
-            });
-
-            sourceBlock.LinkTo(branchFalse.GetFirstStep(), new DataflowLinkOptions(), (tc) =>
-            {
-                return !tc.TaskCompletionSource.Task.IsFaulted && !filter(tc.Input);
-            });
-
+            // Faulted items are discarded first, so the filter only ever sees inputs of successful items.
             sourceBlock.LinkTo(DataflowBlock.NullTarget<TaskCompletionPipelineStepInput<TStepIn, TOut>>(), new DataflowLinkOptions(), (tc) =>
             {
                 return tc.TaskCompletionSource.Task.IsFaulted;
             });
+
+            sourceBlock.LinkTo(branchTrue.GetFirstStep(), new DataflowLinkOptions(), (tc) =>
+            {
+                return filter(tc.Input);
+            });
+
+            sourceBlock.LinkTo(branchFalse.GetFirstStep());
 
             _branched = true;
 
@@ -236,7 +239,16 @@ namespace AntonioBilotta.Pipeline.DataFlow.Builders
         }
 
 
-        // Private helper methods for validation
+        // Private helper methods
+
+        private static ITargetBlock<TaskCompletionPipelineStepInput<TStepIn, TOut>> CreateNoMatchingBranchTarget<TStepIn>()
+        {
+            return new ActionBlock<TaskCompletionPipelineStepInput<TStepIn, TOut>>(tc =>
+            {
+                tc.TaskCompletionSource.TrySetException(
+                    new InvalidOperationException("No branch matches the input: it does not satisfy the AddBranch filter."));
+            });
+        }
 
         private void ThrowIfClosed()
         {
