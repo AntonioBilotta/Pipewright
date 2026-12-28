@@ -44,6 +44,11 @@ namespace AntonioBilotta.Pipeline.Graph.Nodes
         internal virtual string Traits => string.Empty;
 
         /// <summary>
+        /// Whether the engine uses what the node's function returns as it is, without awaiting it.
+        /// </summary>
+        internal virtual bool IsSynchronous => false;
+
+        /// <summary>
         /// Hands the node to the visitor with its real generic types, so that engines need no reflection.
         /// </summary>
         /// <param name="visitor">The visitor to call.</param>

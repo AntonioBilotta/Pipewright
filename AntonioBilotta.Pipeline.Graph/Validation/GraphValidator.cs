@@ -17,7 +17,7 @@ namespace AntonioBilotta.Pipeline.Graph.Validation
                 errors.Add("The pipeline has no steps.");
 
             var allNodes = Flatten(nodes).ToList();
-            errors.AddRange(allNodes.SelectMany(CheckOptions));
+            errors.AddRange(allNodes.SelectMany(CheckNode));
             errors.AddRange(allNodes
                 .GroupBy(node => node.Name)
                 .Where(group => group.Count() > 1)
@@ -27,7 +27,7 @@ namespace AntonioBilotta.Pipeline.Graph.Validation
                 throw new PipelineValidationException(errors);
         }
 
-        private static IEnumerable<string> CheckOptions(Node node)
+        private static IEnumerable<string> CheckNode(Node node)
         {
             var (parallelism, capacity) = node.Options;
             if (parallelism < 1)
@@ -35,7 +35,15 @@ namespace AntonioBilotta.Pipeline.Graph.Validation
 
             if (capacity < 1)
                 yield return $"{node.Name}: boundedCapacity must be at least 1, or null for no limit, but is {capacity}.";
+
+            if (node.IsSynchronous && IsTask(node.OutputType))
+                yield return $"{node.Name}: the step returns a task that nothing would await. Use ThenAsync, whose function also receives a CancellationToken.";
         }
+
+        private static bool IsTask(Type type) =>
+            typeof(Task).IsAssignableFrom(type)
+            || type == typeof(ValueTask)
+            || (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ValueTask<>));
 
         private static IEnumerable<Node> Flatten(IEnumerable<Node> nodes) =>
             nodes.SelectMany(node => node is BranchNode branch

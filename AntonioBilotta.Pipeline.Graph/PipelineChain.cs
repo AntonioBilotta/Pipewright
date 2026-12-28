@@ -25,7 +25,7 @@ namespace AntonioBilotta.Pipeline.Graph
         }
 
         /// <summary>
-        /// Adds a synchronous step.
+        /// Adds a synchronous step. A function that returns a task is rejected when the graph is built: use <see cref="ThenAsync"/>.
         /// </summary>
         /// <typeparam name="TNext">The type the step produces.</typeparam>
         /// <param name="step">The function to run for each item.</param>

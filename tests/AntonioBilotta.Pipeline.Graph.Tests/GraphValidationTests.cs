@@ -78,6 +78,35 @@ namespace AntonioBilotta.Pipeline.Graph.Tests
         }
 
         [Fact]
+        public void BuildGraph_SynchronousStepReturningATask_Throws()
+        {
+            AssertRejected(Pipeline.For<int>(_engine).Then(async x => { await Task.Yield(); }, name: "save"));
+            AssertRejected(Pipeline.For<int>(_engine).Then(x => Task.FromResult(x), name: "save"));
+            AssertRejected(Pipeline.For<int>(_engine).Then(_ => ValueTask.CompletedTask, name: "save"));
+            AssertRejected(Pipeline.For<int>(_engine).Then(x => ValueTask.FromResult(x), name: "save"));
+
+            static void AssertRejected<TOut>(PipelineChain<int, TOut> chain)
+            {
+                var ex = Assert.Throws<PipelineValidationException>(() => chain.BuildGraph());
+                Assert.Equal(["save: the step returns a task that nothing would await. Use ThenAsync, whose function also receives a CancellationToken."], ex.Errors);
+            }
+        }
+
+        [Fact]
+        public void BuildGraph_SynchronousStepReturningATaskInsideBranches_NamesEachStep()
+        {
+            var chain = Pipeline.For<int>(_engine)
+                .Branch(x => x > 0, b => b.Then(x => Task.FromResult(x)), b => b.Then(x => Task.FromResult(x)));
+
+            var ex = Assert.Throws<PipelineValidationException>(() => chain.BuildGraph());
+
+            Assert.Collection(
+                ex.Errors,
+                error => Assert.StartsWith("branch-1/true/step-1: the step returns a task", error),
+                error => Assert.StartsWith("branch-1/false/step-1: the step returns a task", error));
+        }
+
+        [Fact]
         public void Build_InvalidGraph_ThrowsWithoutCallingTheEngine()
         {
             Assert.Throws<PipelineValidationException>(() => Pipeline.For<int>(_engine).Build());
