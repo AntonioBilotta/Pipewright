@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.Graph.Nodes
+namespace Pipewright.Graph.Nodes
 {
     /// <summary>
     /// Implemented by engines: one method per kind of node, each called with the node's real types.

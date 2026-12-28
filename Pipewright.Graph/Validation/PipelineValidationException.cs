@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.Graph.Validation
+namespace Pipewright.Graph.Validation
 {
     /// <summary>
     /// The pipeline definition is not valid. Carries every error found, not only the first.

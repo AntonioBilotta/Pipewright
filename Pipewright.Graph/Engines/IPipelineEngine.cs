@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.Graph.Engines
+namespace Pipewright.Graph.Engines
 {
     /// <summary>
     /// Turns a graph into a running pipeline.

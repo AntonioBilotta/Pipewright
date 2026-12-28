@@ -1,6 +1,6 @@
 using AntonioBilotta.Pipeline.Abstractions.Interfaces;
 
-namespace AntonioBilotta.Pipeline.Graph.Engines
+namespace Pipewright.Graph.Engines
 {
     /// <summary>
     /// A running pipeline. Disposing it is the same as completing it without a token.

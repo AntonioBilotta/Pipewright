@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.Graph.Nodes
+namespace Pipewright.Graph.Nodes
 {
     /// <summary>
     /// A synchronous step.

@@ -1,6 +1,6 @@
-using AntonioBilotta.Pipeline.Graph.Engines;
+using Pipewright.Graph.Engines;
 
-namespace AntonioBilotta.Pipeline.Graph.Tests.TestDoubles
+namespace Pipewright.Graph.Tests.TestDoubles
 {
     /// <summary>
     /// An engine that only remembers the graph it was asked to compile.

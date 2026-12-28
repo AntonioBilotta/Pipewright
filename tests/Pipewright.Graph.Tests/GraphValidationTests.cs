@@ -1,7 +1,7 @@
-using AntonioBilotta.Pipeline.Graph.Tests.TestDoubles;
-using AntonioBilotta.Pipeline.Graph.Validation;
+using Pipewright.Graph.Tests.TestDoubles;
+using Pipewright.Graph.Validation;
 
-namespace AntonioBilotta.Pipeline.Graph.Tests
+namespace Pipewright.Graph.Tests
 {
     public class GraphValidationTests
     {

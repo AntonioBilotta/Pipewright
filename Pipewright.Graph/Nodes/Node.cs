@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace AntonioBilotta.Pipeline.Graph.Nodes
+namespace Pipewright.Graph.Nodes
 {
     /// <summary>
     /// A node of the graph. It describes what a step does and knows nothing about how an engine runs it.

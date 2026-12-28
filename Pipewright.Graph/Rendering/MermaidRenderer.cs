@@ -1,7 +1,7 @@
 using System.Text;
-using AntonioBilotta.Pipeline.Graph.Nodes;
+using Pipewright.Graph.Nodes;
 
-namespace AntonioBilotta.Pipeline.Graph.Rendering
+namespace Pipewright.Graph.Rendering
 {
     /// <summary>
     /// Writes a graph as a Mermaid flowchart: each node, then the links that reach it.

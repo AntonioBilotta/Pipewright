@@ -13,9 +13,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AntonioBilotta.Pipeline.DataFlow.Tests", "tests\AntonioBilotta.Pipeline.DataFlow.Tests\AntonioBilotta.Pipeline.DataFlow.Tests.csproj", "{786D5291-B7AA-42EE-BDA9-3557AA52173E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AntonioBilotta.Pipeline.Graph", "AntonioBilotta.Pipeline.Graph\AntonioBilotta.Pipeline.Graph.csproj", "{8DFA3C99-AF15-441C-84E5-FB7F5728AE7D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pipewright.Graph", "Pipewright.Graph\Pipewright.Graph.csproj", "{8DFA3C99-AF15-441C-84E5-FB7F5728AE7D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AntonioBilotta.Pipeline.Graph.Tests", "tests\AntonioBilotta.Pipeline.Graph.Tests\AntonioBilotta.Pipeline.Graph.Tests.csproj", "{557BD9D7-F674-4CB7-980B-08290039ADBB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pipewright.Graph.Tests", "tests\Pipewright.Graph.Tests\Pipewright.Graph.Tests.csproj", "{557BD9D7-F674-4CB7-980B-08290039ADBB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

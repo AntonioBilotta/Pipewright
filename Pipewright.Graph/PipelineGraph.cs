@@ -1,7 +1,7 @@
-using AntonioBilotta.Pipeline.Graph.Nodes;
-using AntonioBilotta.Pipeline.Graph.Rendering;
+using Pipewright.Graph.Nodes;
+using Pipewright.Graph.Rendering;
 
-namespace AntonioBilotta.Pipeline.Graph
+namespace Pipewright.Graph
 {
     /// <summary>
     /// The immutable description of a pipeline, independent of the engine that runs it.

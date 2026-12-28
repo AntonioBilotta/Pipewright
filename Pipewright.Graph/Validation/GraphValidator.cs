@@ -1,6 +1,6 @@
-using AntonioBilotta.Pipeline.Graph.Nodes;
+using Pipewright.Graph.Nodes;
 
-namespace AntonioBilotta.Pipeline.Graph.Validation
+namespace Pipewright.Graph.Validation
 {
     /// <summary>
     /// Checks what the compiler cannot: parameters, unique names, empty pipelines. Types are already guaranteed by the chain.

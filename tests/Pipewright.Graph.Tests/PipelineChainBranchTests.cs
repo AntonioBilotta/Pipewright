@@ -1,7 +1,7 @@
-using AntonioBilotta.Pipeline.Graph.Nodes;
-using AntonioBilotta.Pipeline.Graph.Tests.TestDoubles;
+using Pipewright.Graph.Nodes;
+using Pipewright.Graph.Tests.TestDoubles;
 
-namespace AntonioBilotta.Pipeline.Graph.Tests
+namespace Pipewright.Graph.Tests
 {
     public class PipelineChainBranchTests
     {

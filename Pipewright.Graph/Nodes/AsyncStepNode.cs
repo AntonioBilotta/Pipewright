@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.Graph.Nodes
+namespace Pipewright.Graph.Nodes
 {
     /// <summary>
     /// An asynchronous step, for I/O such as database queries and HTTP calls.

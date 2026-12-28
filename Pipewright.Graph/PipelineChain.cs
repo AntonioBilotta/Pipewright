@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using AntonioBilotta.Pipeline.Graph.Engines;
-using AntonioBilotta.Pipeline.Graph.Nodes;
-using AntonioBilotta.Pipeline.Graph.Validation;
+using Pipewright.Graph.Engines;
+using Pipewright.Graph.Nodes;
+using Pipewright.Graph.Validation;
 
-namespace AntonioBilotta.Pipeline.Graph
+namespace Pipewright.Graph
 {
     /// <summary>
     /// A pipeline under construction. The compiler checks that each step accepts what the previous one produces.

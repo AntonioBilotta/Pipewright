@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.Graph.Nodes
+namespace Pipewright.Graph.Nodes
 {
     /// <summary>
     /// A fork in the graph. Both paths end with the same type and join at the node that follows, or at the result.

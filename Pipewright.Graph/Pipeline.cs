@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using AntonioBilotta.Pipeline.Graph.Engines;
+using Pipewright.Graph.Engines;
 
-namespace AntonioBilotta.Pipeline.Graph
+namespace Pipewright.Graph
 {
     /// <summary>
     /// Entry point of the fluent API.
