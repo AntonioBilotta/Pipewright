@@ -15,6 +15,7 @@ Indicazioni per Claude e per chi lavora su questo repository.
 - `AntonioBilotta.Pipeline.DataFlow`: implementazione TPL Dataflow; DataFlow referenzia Abstractions come `ProjectReference`.
 - `tests/AntonioBilotta.Pipeline.DataFlow.Tests`: test xUnit.
 - `AntonioBilotta.Pipeline`: progetto vuoto, segnaposto.
+- `Pipewright.Graph`: grafo e chain tipizzata su .NET 10, in sviluppo e non pubblicato; test in `tests/Pipewright.Graph.Tests`.
 - Metadati comuni dei pacchetti in `Directory.Build.props`; `PackageId`, descrizione e versione nei singoli csproj.
 
 ## Comandi

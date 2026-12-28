@@ -1,4 +1,8 @@
-# AntonioBilotta.Pipeline
+# Pipewright
+
+Il repository contiene la libreria di produzione `AntonioBilotta.Pipeline`, descritta qui sotto, e il nuovo progetto `Pipewright.Graph`, ancora in sviluppo e non pubblicato.
+
+## AntonioBilotta.Pipeline
 
 Libreria .NET 8 per costruire pipeline elaborative con un'API fluente. Ogni chiamata a `Execute(input)` attraversa gli step della pipeline e restituisce un `Task<TOut>` che si completa con il risultato, o con l'eccezione dello step che ha fallito.
 

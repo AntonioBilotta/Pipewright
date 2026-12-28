@@ -3,9 +3,9 @@
   <!-- Package metadata shared by every project in the repository. -->
   <PropertyGroup>
     <Authors>Antonio Bilotta</Authors>
-    <RepositoryUrl>https://github.com/AntonioBilotta/AntonioBilotta.Pipeline</RepositoryUrl>
+    <RepositoryUrl>https://github.com/AntonioBilotta/Pipewright</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/AntonioBilotta/AntonioBilotta.Pipeline</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/AntonioBilotta/Pipewright</PackageProjectUrl>
   </PropertyGroup>
 
 </Project>
