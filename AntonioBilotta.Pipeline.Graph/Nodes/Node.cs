@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace AntonioBilotta.Pipeline.Graph.Nodes
 {
     /// <summary>
@@ -54,5 +56,11 @@ namespace AntonioBilotta.Pipeline.Graph.Nodes
 
             return copy;
         }
+
+        /// <summary>
+        /// Names a sequence of nodes, numbering them from 1.
+        /// </summary>
+        internal static IReadOnlyList<Node> NameAll(IReadOnlyList<Node> nodes, string prefix) =>
+            nodes.Select((node, index) => node.Named(prefix, index + 1)).ToImmutableArray();
     }
 }

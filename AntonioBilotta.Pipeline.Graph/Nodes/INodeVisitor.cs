@@ -20,5 +20,13 @@ namespace AntonioBilotta.Pipeline.Graph.Nodes
         /// <typeparam name="TOut">The type the step produces.</typeparam>
         /// <param name="node">The node to visit.</param>
         void VisitAsyncStep<TIn, TOut>(AsyncStepNode<TIn, TOut> node);
+
+        /// <summary>
+        /// Visits a branch. The visitor decides when to visit the nodes of the two paths.
+        /// </summary>
+        /// <typeparam name="T">The type the predicate and both paths accept.</typeparam>
+        /// <typeparam name="TOut">The type both paths produce.</typeparam>
+        /// <param name="node">The node to visit.</param>
+        void VisitBranch<T, TOut>(BranchNode<T, TOut> node);
     }
 }

@@ -62,11 +62,35 @@ namespace AntonioBilotta.Pipeline.Graph
         }
 
         /// <summary>
+        /// Sends each item down one of two paths, which must end with the same type. The chain continues where they join.
+        /// </summary>
+        /// <typeparam name="TNext">The type both paths produce.</typeparam>
+        /// <param name="predicate">Chooses the path of each item.</param>
+        /// <param name="whenTrue">Builds the path of the items that satisfy the predicate. Return the chain as it is to let them pass through.</param>
+        /// <param name="whenFalse">Builds the path of the items that do not. Return the chain as it is to let them pass through.</param>
+        /// <param name="name">The name of the branch, unique in the pipeline. By default it comes from the position.</param>
+        /// <returns>A new chain that ends with the branch.</returns>
+        public PipelineChain<TIn, TNext> Branch<TNext>(
+            Predicate<TCurrent> predicate,
+            Func<PipelineChain<TCurrent, TCurrent>, PipelineChain<TCurrent, TNext>> whenTrue,
+            Func<PipelineChain<TCurrent, TCurrent>, PipelineChain<TCurrent, TNext>> whenFalse,
+            string? name = null)
+        {
+            ArgumentNullException.ThrowIfNull(predicate);
+            ArgumentNullException.ThrowIfNull(whenTrue);
+            ArgumentNullException.ThrowIfNull(whenFalse);
+            ThrowIfBlank(name);
+
+            return Add<TNext>(new BranchNode<TCurrent, TNext>(
+                name, predicate, BuildPath(whenTrue, nameof(whenTrue)), BuildPath(whenFalse, nameof(whenFalse))));
+        }
+
+        /// <summary>
         /// Returns the graph without compiling it, to inspect it or draw it.
         /// </summary>
         /// <returns>The graph of the pipeline.</returns>
         public PipelineGraph<TIn, TCurrent> BuildGraph() =>
-            new(_nodes.Select((node, index) => node.Named(string.Empty, index + 1)).ToImmutableArray());
+            new(Node.NameAll(_nodes, prefix: string.Empty));
 
         /// <summary>
         /// Builds the graph and compiles it with the engine.
@@ -75,6 +99,15 @@ namespace AntonioBilotta.Pipeline.Graph
         public ICompiledPipeline<TIn, TCurrent> Build() => _engine.Compile(BuildGraph());
 
         private PipelineChain<TIn, TNext> Add<TNext>(Node node) => new(_engine, _nodes.Add(node));
+
+        private ImmutableArray<Node> BuildPath<TNext>(
+            Func<PipelineChain<TCurrent, TCurrent>, PipelineChain<TCurrent, TNext>> configure, string parameterName)
+        {
+            var path = configure(new PipelineChain<TCurrent, TCurrent>(_engine, ImmutableArray<Node>.Empty))
+                ?? throw new ArgumentException("The callback must return the chain it built, not null.", parameterName);
+
+            return path._nodes;
+        }
 
         private static void ThrowIfBlank(string? name)
         {
