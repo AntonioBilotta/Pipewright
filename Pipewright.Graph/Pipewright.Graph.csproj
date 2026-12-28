@@ -11,6 +11,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Engines share the types in Execution, which are not part of the public API. -->
+    <InternalsVisibleTo Include="Pipewright.Graph.Channels" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\Pipewright.Abstractions\Pipewright.Abstractions.csproj" />
   </ItemGroup>
 
