@@ -1,4 +1,4 @@
-﻿namespace AntonioBilotta.Pipeline.Abstractions.Interfaces
+﻿namespace Pipewright.Abstractions.Interfaces
 {
     /// <summary>
     /// Defines an interface for building a pipeline that processes an input of type <typeparamref name="TIn"/>

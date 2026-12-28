@@ -29,13 +29,13 @@ jobs:
       run: echo "VERSION=${GITHUB_REF#refs/tags/dataflow-v}" >> $GITHUB_OUTPUT
 
     - name: Restore dependencies
-      run: dotnet restore AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj
+      run: dotnet restore Pipewright.DataFlow/Pipewright.DataFlow.csproj
 
     - name: Build project
-      run: dotnet build AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Release
+      run: dotnet build Pipewright.DataFlow/Pipewright.DataFlow.csproj --configuration Release
 
     - name: Pack project
-      run: dotnet pack AntonioBilotta.Pipeline.DataFlow/AntonioBilotta.Pipeline.DataFlow.csproj --configuration Release --output ./nupkgs -p:DataFlowVersion=${{ steps.get_version.outputs.VERSION }}
+      run: dotnet pack Pipewright.DataFlow/Pipewright.DataFlow.csproj --configuration Release --output ./nupkgs -p:DataFlowVersion=${{ steps.get_version.outputs.VERSION }}
 
     - name: Publish to GitHub Packages
       run: dotnet nuget push ./nupkgs/*.nupkg --source "https://nuget.pkg.github.com/AntonioBilotta/index.json" --api-key ${{ secrets.GH_NUGET_PAT }}

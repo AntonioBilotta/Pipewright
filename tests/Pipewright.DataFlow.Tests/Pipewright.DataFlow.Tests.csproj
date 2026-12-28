@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\AntonioBilotta.Pipeline.DataFlow\AntonioBilotta.Pipeline.DataFlow.csproj" />
+    <ProjectReference Include="..\..\Pipewright.DataFlow\Pipewright.DataFlow.csproj" />
   </ItemGroup>
 
 </Project>

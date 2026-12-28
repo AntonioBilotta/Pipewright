@@ -1,4 +1,4 @@
-namespace AntonioBilotta.Pipeline.DataFlow.Tests
+namespace Pipewright.DataFlow.Tests
 {
     internal static class TaskExtensions
     {

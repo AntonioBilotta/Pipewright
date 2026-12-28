@@ -1,4 +1,4 @@
-﻿namespace AntonioBilotta.Pipeline
+﻿namespace Pipewright
 {
     public class Class1
     {

@@ -1,4 +1,4 @@
-﻿namespace AntonioBilotta.Pipeline.Abstractions.Interfaces
+﻿namespace Pipewright.Abstractions.Interfaces
 {
 
     /// <summary>

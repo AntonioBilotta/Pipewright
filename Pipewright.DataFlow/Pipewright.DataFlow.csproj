@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageId>AntonioBilotta.Pipeline.DataFlow</PackageId>
-    <Description>TPL Dataflow implementation of the AntonioBilotta pipeline abstractions.</Description>
+    <PackageId>Pipewright.DataFlow</PackageId>
+    <Description>TPL Dataflow implementation of the Pipewright abstractions.</Description>
     <Version>1.0.19</Version>
     <!-- The publish workflow sets DataFlowVersion from the dataflow-v* tag. -->
     <Version Condition="'$(DataFlowVersion)' != ''">$(DataFlowVersion)</Version>
@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AntonioBilotta.Pipeline.Abstractions\AntonioBilotta.Pipeline.Abstractions.csproj" />
+    <ProjectReference Include="..\Pipewright.Abstractions\Pipewright.Abstractions.csproj" />
   </ItemGroup>
 
 </Project>

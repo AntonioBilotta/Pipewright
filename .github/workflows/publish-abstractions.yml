@@ -29,13 +29,13 @@ jobs:
       run: echo "VERSION=${GITHUB_REF#refs/tags/abstractions-v}" >> $GITHUB_OUTPUT 
 
     - name: Restore dependencies
-      run: dotnet restore AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj
+      run: dotnet restore Pipewright.Abstractions/Pipewright.Abstractions.csproj
 
     - name: Build project
-      run: dotnet build AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Release
+      run: dotnet build Pipewright.Abstractions/Pipewright.Abstractions.csproj --configuration Release
 
     - name: Pack project
-      run: dotnet pack AntonioBilotta.Pipeline.Abstractions/AntonioBilotta.Pipeline.Abstractions.csproj --configuration Release --output ./nupkgs -p:AbstractionsVersion=${{ steps.get_version.outputs.VERSION }}
+      run: dotnet pack Pipewright.Abstractions/Pipewright.Abstractions.csproj --configuration Release --output ./nupkgs -p:AbstractionsVersion=${{ steps.get_version.outputs.VERSION }}
 
     - name: Publish to NuGet
       run: dotnet nuget push ./nupkgs/*.nupkg --source "https://nuget.pkg.github.com/AntonioBilotta/index.json" --api-key ${{secrets.GITHUB_TOKEN}}

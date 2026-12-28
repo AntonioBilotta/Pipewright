@@ -1,8 +1,8 @@
-using AntonioBilotta.Pipeline.Abstractions.Interfaces;
-using AntonioBilotta.Pipeline.DataFlow.Builders;
-using AntonioBilotta.Pipeline.DataFlow.Pipelines;
+using Pipewright.Abstractions.Interfaces;
+using Pipewright.DataFlow.Builders;
+using Pipewright.DataFlow.Pipelines;
 
-namespace AntonioBilotta.Pipeline.DataFlow.Tests.Builders
+namespace Pipewright.DataFlow.Tests.Builders
 {
     public class DataFlowPipelineBuilderTests
     {

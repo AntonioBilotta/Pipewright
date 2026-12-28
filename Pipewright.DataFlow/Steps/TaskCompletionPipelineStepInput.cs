@@ -1,4 +1,4 @@
-﻿namespace AntonioBilotta.Pipeline.DataFlow.Steps
+﻿namespace Pipewright.DataFlow.Steps
 {
     /// <summary>
     /// Represents the input to a step in the pipeline, containing the input data and a TaskCompletionSource.

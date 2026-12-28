@@ -1,8 +1,8 @@
-﻿using AntonioBilotta.Pipeline.Abstractions.Interfaces;
-using AntonioBilotta.Pipeline.DataFlow.Steps;
+﻿using Pipewright.Abstractions.Interfaces;
+using Pipewright.DataFlow.Steps;
 using System.Threading.Tasks.Dataflow;
 
-namespace AntonioBilotta.Pipeline.DataFlow.Pipelines
+namespace Pipewright.DataFlow.Pipelines
 {
     /// <summary>
     /// Represents an executable pipeline that processes input data through a series of dataflow blocks.

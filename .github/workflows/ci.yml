@@ -22,10 +22,10 @@ jobs:
           10.0.x
 
     - name: Restore dependencies
-      run: dotnet restore AntonioBilotta.Pipeline.sln
+      run: dotnet restore Pipewright.sln
 
     - name: Build
-      run: dotnet build AntonioBilotta.Pipeline.sln --configuration Release --no-restore
+      run: dotnet build Pipewright.sln --configuration Release --no-restore
 
     - name: Test
-      run: dotnet test AntonioBilotta.Pipeline.sln --configuration Release --no-build --verbosity normal
+      run: dotnet test Pipewright.sln --configuration Release --no-build --verbosity normal

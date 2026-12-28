@@ -1,4 +1,4 @@
-using AntonioBilotta.Pipeline.Abstractions.Interfaces;
+using Pipewright.Abstractions.Interfaces;
 
 namespace Pipewright.Graph.Engines
 {

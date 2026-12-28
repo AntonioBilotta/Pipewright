@@ -11,17 +11,17 @@ Indicazioni per Claude e per chi lavora su questo repository.
 - `NuGet.config` contiene un token in chiaro ed è in `.gitignore`: **non va mai committato**. Mai aggiungere token o password a file versionati.
 
 ## Struttura
-- `AntonioBilotta.Pipeline.Abstractions`: interfacce pubbliche.
-- `AntonioBilotta.Pipeline.DataFlow`: implementazione TPL Dataflow; DataFlow referenzia Abstractions come `ProjectReference`.
-- `tests/AntonioBilotta.Pipeline.DataFlow.Tests`: test xUnit.
-- `AntonioBilotta.Pipeline`: progetto vuoto, segnaposto.
+- `Pipewright.Abstractions`: interfacce pubbliche.
+- `Pipewright.DataFlow`: implementazione TPL Dataflow; DataFlow referenzia Abstractions come `ProjectReference`.
+- `tests/Pipewright.DataFlow.Tests`: test xUnit.
+- `Pipewright`: progetto vuoto, segnaposto.
 - `Pipewright.Graph`: grafo e chain tipizzata su .NET 10, in sviluppo e non pubblicato; test in `tests/Pipewright.Graph.Tests`.
 - Metadati comuni dei pacchetti in `Directory.Build.props`; `PackageId`, descrizione e versione nei singoli csproj.
 
 ## Comandi
 ```bash
-dotnet build AntonioBilotta.Pipeline.sln
-dotnet test AntonioBilotta.Pipeline.sln
+dotnet build Pipewright.sln
+dotnet test Pipewright.sln
 ```
 
 ## Convenzioni del codice

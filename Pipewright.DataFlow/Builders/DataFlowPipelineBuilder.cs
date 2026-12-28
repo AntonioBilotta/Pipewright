@@ -1,9 +1,9 @@
-﻿using AntonioBilotta.Pipeline.Abstractions.Interfaces;
-using AntonioBilotta.Pipeline.DataFlow.Pipelines;
-using AntonioBilotta.Pipeline.DataFlow.Steps;
+﻿using Pipewright.Abstractions.Interfaces;
+using Pipewright.DataFlow.Pipelines;
+using Pipewright.DataFlow.Steps;
 using System.Threading.Tasks.Dataflow;
 
-namespace AntonioBilotta.Pipeline.DataFlow.Builders
+namespace Pipewright.DataFlow.Builders
 { 
     /// <summary>
     /// Builds a pipeline using Dataflow blocks, allowing the user to add steps, configure parallelism, and handle branching logic.

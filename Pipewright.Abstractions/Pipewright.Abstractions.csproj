@@ -7,9 +7,9 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <PackageId>AntonioBilotta.Pipeline.Abstractions</PackageId>
-    <Description>Abstractions for building and executing AntonioBilotta pipelines.</Description>
-    <!-- Bump when releasing: AntonioBilotta.Pipeline.DataFlow depends on this version. -->
+    <PackageId>Pipewright.Abstractions</PackageId>
+    <Description>Abstractions for building and executing Pipewright pipelines.</Description>
+    <!-- Bump when releasing: Pipewright.DataFlow depends on this version. -->
     <Version>1.0.17</Version>
     <!-- The publish workflow sets AbstractionsVersion from the abstractions-v* tag. -->
     <Version Condition="'$(AbstractionsVersion)' != ''">$(AbstractionsVersion)</Version>
