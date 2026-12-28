@@ -70,15 +70,31 @@ namespace AntonioBilotta.Pipeline.Graph.Rendering
 
         private static string TypeName(Type type) => Escape(ReadableName(type));
 
+        /// <summary>
+        /// Writes a type as in C#: generic arguments next to the type that declares them, outer array dimensions first.
+        /// </summary>
         private static string ReadableName(Type type)
         {
-            if (type.IsArray)
-                return $"{ReadableName(type.GetElementType()!)}[{new string(',', type.GetArrayRank() - 1)}]";
+            var dimensions = string.Empty;
+            for (; type.IsArray; type = type.GetElementType()!)
+                dimensions += $"[{new string(',', type.GetArrayRank() - 1)}]";
 
-            var arityMark = type.Name.IndexOf('`');
-            return arityMark < 0
-                ? type.Name
-                : $"{type.Name[..arityMark]}<{string.Join(", ", type.GetGenericArguments().Select(ReadableName))}>";
+            return ReadableName(type, type.GetGenericArguments()) + dimensions;
+        }
+
+        /// <param name="type">The type to write, or one that contains it.</param>
+        /// <param name="arguments">
+        /// The generic arguments of the innermost type. Reflection lists those of the containers first.
+        /// </param>
+        private static string ReadableName(Type type, Type[] arguments)
+        {
+            var container = type.DeclaringType;
+            var inherited = container?.GetGenericArguments().Length ?? 0;
+            var own = arguments[inherited..type.GetGenericArguments().Length];
+
+            var prefix = container is null ? string.Empty : $"{ReadableName(container, arguments)}.";
+            var name = type.Name.Split('`')[0];
+            return own.Length == 0 ? prefix + name : $"{prefix}{name}<{string.Join(", ", own.Select(ReadableName))}>";
         }
 
         /// <summary>
@@ -88,6 +104,7 @@ namespace AntonioBilotta.Pipeline.Graph.Rendering
             .Replace("#", "#35;")
             .Replace("&", "#amp;")
             .Replace("\"", "#quot;")
+            .Replace("`", "#96;")
             .Replace("<", "#lt;")
             .Replace(">", "#gt;");
 

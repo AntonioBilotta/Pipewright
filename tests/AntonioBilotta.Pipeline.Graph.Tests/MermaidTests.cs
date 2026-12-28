@@ -106,7 +106,39 @@ namespace AntonioBilotta.Pipeline.Graph.Tests
                 graph.ToMermaid());
         }
 
+        [Fact]
+        public void ToMermaid_Backtick_IsEscaped()
+        {
+            var graph = Pipeline.For<int>(_engine).Then(x => x, name: "`load` it").BuildGraph();
+
+            Assert.Contains("n1[\"#96;load#96; it<br/>", graph.ToMermaid());
+        }
+
+        [Fact]
+        public void ToMermaid_NestedTypes_ShowTheContainerWithItsOwnArguments()
+        {
+            AssertInputName<Container<int>.Item>("Container#lt;Int32#gt;.Item");
+            AssertInputName<Container<int>.Pair<string>>("Container#lt;Int32#gt;.Pair#lt;String#gt;");
+            AssertInputName<Dictionary<string, List<int>>.KeyCollection>("Dictionary#lt;String, List#lt;Int32#gt;#gt;.KeyCollection");
+        }
+
+        [Fact]
+        public void ToMermaid_JaggedArrays_AreWrittenAsInCSharp()
+        {
+            AssertInputName<int[][,]>("Int32[][,]");
+            AssertInputName<List<int[,][]>>("List#lt;Int32[,][]#gt;");
+        }
+
+        private void AssertInputName<T>(string expected) =>
+            Assert.Contains($"  input([\"{expected}\"])\n", Pipeline.For<T>(_engine).Then(_ => 0).BuildGraph().ToMermaid());
+
         private static void AssertMermaid(string expected, string actual) =>
             Assert.Equal(expected.ReplaceLineEndings("\n"), actual);
+    }
+    internal sealed class Container<T>
+    {
+        internal sealed class Item;
+
+        internal sealed class Pair<TOther>;
     }
 }
