@@ -16,6 +16,7 @@ Indicazioni per Claude e per chi lavora su questo repository.
 - `tests/Pipewright.DataFlow.Tests`: test xUnit.
 - `Pipewright`: progetto vuoto, segnaposto.
 - `Pipewright.Graph`: grafo e chain tipizzata su .NET 10, in sviluppo e non pubblicato; test in `tests/Pipewright.Graph.Tests`.
+- `Pipewright.Graph.Channels`: motore su `System.Threading.Channels`. Ogni motore deve superare la suite `tests/Pipewright.Graph.Tests/Conformance`.
 - Metadati comuni dei pacchetti in `Directory.Build.props`; `PackageId`, descrizione e versione nei singoli csproj.
 
 ## Comandi

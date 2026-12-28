@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Pipewright.Graph\Pipewright.Graph.csproj" />
+    <ProjectReference Include="..\..\Pipewright.Graph.Channels\Pipewright.Graph.Channels.csproj" />
   </ItemGroup>
 
 </Project>
