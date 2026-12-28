@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using AntonioBilotta.Pipeline.Graph.Engines;
 using AntonioBilotta.Pipeline.Graph.Nodes;
+using AntonioBilotta.Pipeline.Graph.Validation;
 
 namespace AntonioBilotta.Pipeline.Graph
 {
@@ -89,13 +90,19 @@ namespace AntonioBilotta.Pipeline.Graph
         /// Returns the graph without compiling it, to inspect it or draw it.
         /// </summary>
         /// <returns>The graph of the pipeline.</returns>
-        public PipelineGraph<TIn, TCurrent> BuildGraph() =>
-            new(Node.NameAll(_nodes, prefix: string.Empty));
+        /// <exception cref="PipelineValidationException">The definition is not valid. The exception lists every error.</exception>
+        public PipelineGraph<TIn, TCurrent> BuildGraph()
+        {
+            var nodes = Node.NameAll(_nodes, prefix: string.Empty);
+            GraphValidator.Validate(nodes);
+            return new PipelineGraph<TIn, TCurrent>(nodes);
+        }
 
         /// <summary>
         /// Builds the graph and compiles it with the engine.
         /// </summary>
         /// <returns>The running pipeline.</returns>
+        /// <exception cref="PipelineValidationException">The definition is not valid. The exception lists every error.</exception>
         public ICompiledPipeline<TIn, TCurrent> Build() => _engine.Compile(BuildGraph());
 
         private PipelineChain<TIn, TNext> Add<TNext>(Node node) => new(_engine, _nodes.Add(node));
