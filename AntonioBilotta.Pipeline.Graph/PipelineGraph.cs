@@ -1,4 +1,5 @@
 using AntonioBilotta.Pipeline.Graph.Nodes;
+using AntonioBilotta.Pipeline.Graph.Rendering;
 
 namespace AntonioBilotta.Pipeline.Graph
 {
@@ -15,5 +16,11 @@ namespace AntonioBilotta.Pipeline.Graph
         /// The nodes in execution order.
         /// </summary>
         public IReadOnlyList<Node> Nodes { get; }
+
+        /// <summary>
+        /// Draws the graph as a Mermaid flowchart.
+        /// </summary>
+        /// <returns>The text of the flowchart.</returns>
+        public string ToMermaid() => MermaidRenderer.Render(typeof(TIn), typeof(TOut), Nodes);
     }
 }

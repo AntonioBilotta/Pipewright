@@ -39,6 +39,11 @@ namespace AntonioBilotta.Pipeline.Graph.Nodes
         internal abstract string Kind { get; }
 
         /// <summary>
+        /// What sets the node apart from a plain step, shown before its parallelism when the graph is drawn.
+        /// </summary>
+        internal virtual string Traits => string.Empty;
+
+        /// <summary>
         /// Hands the node to the visitor with its real generic types, so that engines need no reflection.
         /// </summary>
         /// <param name="visitor">The visitor to call.</param>

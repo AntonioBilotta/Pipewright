@@ -23,6 +23,8 @@ namespace AntonioBilotta.Pipeline.Graph.Nodes
 
         internal override string Kind => "step";
 
+        internal override string Traits => "async, ";
+
         /// <inheritdoc />
         public override void Accept(INodeVisitor visitor) => visitor.VisitAsyncStep(this);
     }
